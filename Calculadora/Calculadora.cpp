@@ -2,7 +2,7 @@
 
 //Dev. Marcelo.
 
-using namespace std; // para recomer o std::
+using namespace std; // permite usar o cout, cin e endl sem escrever std::
 
 void limpartela() // executa o comando  que ta dentro, para limpar as escritas da tela.
 {
@@ -19,7 +19,7 @@ void digite(double &numero, double &numero1) {
     cin >> numero1;
 
     // esse void serve para diminior o código, sendo assim, não vou precisar ficar escrevendo o código inteiro que está dentro dele.
-    // o "&" ´significa que ele vai puxar a referencia das variaveis dentro da main.
+    // o "&" faz a função trabalhar diretamente com as variáveis.
 }
 
 
@@ -53,7 +53,7 @@ int main()
 
             limpartela();
 
-            cout << "digite apenas as opcoes validas" << endl;
+            cout << "digite apenas as opcoes validas\n\n";
 
             cin.clear(); // limpa o cin
 
@@ -63,87 +63,65 @@ int main()
 
         }
 
-        if (escolha <= 0 || escolha >= 6) {
+        switch (escolha) {
 
-
-            cout << "escolha invalida" << endl;
-
-            cout << "preciose enter para voltar" << endl;
-
-            cin.ignore();
-            cin.get();
-
-            limpartela();
-
-                continue;
-
-        }
-
-        limpartela();
-
-        if (escolha == 1) {
+        case 1: 
 
             digite(numero, numero1);
-
             resultado = numero + numero1;
+            cout << "Resultado: " << resultado << endl;
+            break;
 
-            limpartela();
-
-            cout << "resultado: " << resultado << endl;
-
-        }
-
-        else if (escolha == 2) {
+        case 2:
 
             digite(numero, numero1);
-
-            limpartela();
-
             resultado = numero - numero1;
+            cout << "Resultado: " << resultado << endl;
+            break;
 
-            cout << "resultado: " << resultado << endl;
-
-        }
-
-        else if (escolha == 3) {
+        case 3:
 
             digite(numero, numero1);
 
             if (numero1 == 0) {
 
-                cout << "impossivel dividir por 0" << endl;
+                cout << "impossivel dividir por 0!" << endl;
 
             }
 
             else {
 
                 resultado = numero / numero1;
-
-                limpartela();
-
-                cout << "resultado: " << resultado << endl;
-
+                cout << "Resultado: " << resultado << endl;
+               
             }
-        }
-
-        else if (escolha == 4) {
-
-            digite(numero, numero1);
-
-            limpartela();
-
-            resultado = numero * numero1;
-            
-            cout << "resultado: " << resultado << endl;
-
-           }
-
-        else if (escolha == 5) {
-
             break;
 
-        }
+         case 4:
 
-      }      
+            digite(numero, numero1);
+            resultado = numero * numero1;
+            cout << "Resultado: " << resultado << endl;
+            break;
+
+         case 5:
+
+                return 0;
+
+            default:
+                cout << "opcao invalida!" << endl;
+                break;
+
+        }
+          
+       
+        cout << "\nPressione ENTER para continuar...";
+        cin.ignore(1000, '\n');
+        cin.get();
+        limpartela();
+   
+        }
+        
+         
     return 0;
 }
