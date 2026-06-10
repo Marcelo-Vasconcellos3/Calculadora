@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cmath>
 
 //Dev. Marcelo.
 
@@ -22,6 +23,12 @@ void digite(double &numero, double &numero1) {
     // o "&" faz a função trabalhar diretamente com as variáveis.
 }
 
+void imprimirresultado(double resultado) {
+
+    cout << "Resultado: " << resultado << endl;
+    // imprime o resultado, eliminado assim repetição de codigo cout << "resultado" << resultado << endl;.
+
+}
 
 // inicio do codigo
 
@@ -45,7 +52,8 @@ int main()
         cout << "2. Subtracao" << endl;
         cout << "3. Divisao" << endl;
         cout << "4. Multiplicao" << endl;
-        cout << "5. Sair" << endl << endl;
+        cout << "5. Potencia" << endl << endl;
+        cout << "6. Sair" << endl << endl;
         
         cin >> escolha;
 
@@ -69,14 +77,14 @@ int main()
 
             digite(numero, numero1);
             resultado = numero + numero1;
-            cout << "Resultado: " << resultado << endl;
+            imprimirresultado(resultado);
             break;
 
         case 2:
 
             digite(numero, numero1);
             resultado = numero - numero1;
-            cout << "Resultado: " << resultado << endl;
+            imprimirresultado(resultado);;
             break;
 
         case 3:
@@ -92,7 +100,7 @@ int main()
             else {
 
                 resultado = numero / numero1;
-                cout << "Resultado: " << resultado << endl;
+                imprimirresultado(resultado);
                
             }
             break;
@@ -101,16 +109,22 @@ int main()
 
             digite(numero, numero1);
             resultado = numero * numero1;
-            cout << "Resultado: " << resultado << endl;
+            imprimirresultado(resultado);
             break;
 
          case 5:
+             
+             digite(numero, numero1);
+             resultado = pow(numero, numero1);
+             imprimirresultado(resultado);
+             break;
 
-                return 0;
+         case 6: 
+             return 0;
 
-            default:
-                cout << "opcao invalida!" << endl;
-                break;
+         default:
+             cout << "opcao invalida!" << endl;
+             break;
 
         }
           
