@@ -1,9 +1,8 @@
 #include <iostream>
 #include <cmath>
+#include <vector>
 
 //Dev. Marcelo.
-
-using namespace std; // permite usar o cout, cin e endl sem escrever std::
 
 void limpartela() // executa o comando  que ta dentro, para limpar as escritas da tela.
 {
@@ -13,21 +12,29 @@ void limpartela() // executa o comando  que ta dentro, para limpar as escritas d
 
 void digite(double &numero, double &numero1) {
 
-    cout << "Digite o numero: ";
-    cin >> numero;
+    std::cout << "Digite o numero: ";
+    std::cin >> numero;
 
-    cout << "Digite outro numero: ";
-    cin >> numero1;
+    std::cout << "Digite outro numero: ";
+    std::cin >> numero1;
 
     // esse void serve para diminior o código, sendo assim, não vou precisar ficar escrevendo o código inteiro que está dentro dele.
     // o "&" faz a função trabalhar diretamente com as variáveis.
 }
 
-void imprimirresultado(double resultado) {
+void imprimirresultado(double resultado,std::vector<double> &historico) {
 
-    cout << "Resultado: " << resultado << endl;
+    historico.push_back(resultado);
+    std::cout << "Resultado: " << resultado << std::endl;
     // imprime o resultado, eliminado assim repetição de codigo cout << "resultado" << resultado << endl;.
 
+}
+
+void calcularhipotenusa(double numero, double numero1, double& resultado) {
+
+    double i = pow(numero, 2) + pow(numero1, 2);
+    resultado = sqrt(i);
+    
 }
 
 // inicio do codigo
@@ -41,50 +48,54 @@ int main()
     double numero1;
     double resultado;
     int escolha;
-         
-    
 
+    std::vector<double> historico;    
+   
     while (true)
 
     {
-
-        cout << "1. Soma" << endl;
-        cout << "2. Subtracao" << endl;
-        cout << "3. Divisao" << endl;
-        cout << "4. Multiplicao" << endl;
-        cout << "5. Potencia" << endl << endl;
-        cout << "6. Sair" << endl << endl;
         
-        cin >> escolha;
+        std::cout << "1. Soma" << std::endl;
+        std::cout << "2. Subtracao" << std::endl;
+        std::cout << "3. Divisao" << std::endl;
+        std::cout << "4. Multiplicao" << std::endl;
+        std::cout << "5. Potencia" << std::endl;
+        std::cout << "6. Teorema de pitagoras" << std::endl;
+        std::cout << "7. Historico" << std::endl << std::endl;
+        std::cout << "8. Sair" << std::endl << std::endl;
 
-        if (cin.fail()) {
+          
+        std::cin >> escolha;
+
+        if (std::cin.fail()) {
 
             limpartela();
 
-            cout << "digite apenas as opcoes validas\n\n";
+            std::cout << "digite apenas as opcoes validas\n\n";
 
-            cin.clear(); // limpa o cin
+            std::cin.clear(); // limpa o cin
 
-            cin.ignore(1000, '\n'); // descar o que foi escrito
+            std::cin.ignore(1000, '\n'); // descar o que foi escrito
 
             continue;
 
         }
 
+            
         switch (escolha) {
 
         case 1: 
 
             digite(numero, numero1);
-            resultado = numero + numero1;
-            imprimirresultado(resultado);
+            resultado = numero + numero1;            
+            imprimirresultado(resultado, historico);     
             break;
 
         case 2:
 
             digite(numero, numero1);
-            resultado = numero - numero1;
-            imprimirresultado(resultado);;
+            resultado = numero - numero1;            
+            imprimirresultado(resultado, historico);
             break;
 
         case 3:
@@ -93,14 +104,14 @@ int main()
 
             if (numero1 == 0) {
 
-                cout << "impossivel dividir por 0!" << endl;
+                std::cout << "impossivel dividir por 0!" << std::endl;
 
             }
 
             else {
 
-                resultado = numero / numero1;
-                imprimirresultado(resultado);
+                resultado = numero / numero1;                
+                imprimirresultado(resultado, historico);
                
             }
             break;
@@ -108,34 +119,54 @@ int main()
          case 4:
 
             digite(numero, numero1);
-            resultado = numero * numero1;
-            imprimirresultado(resultado);
+            resultado = numero * numero1;            
+            imprimirresultado(resultado, historico);
             break;
 
          case 5:
              
              digite(numero, numero1);
-             resultado = pow(numero, numero1);
-             imprimirresultado(resultado);
+             resultado = pow(numero, numero1);             
+             imprimirresultado(resultado, historico);
              break;
 
          case 6: 
-             return 0;
+             
+             digite(numero, numero1);
+             calcularhipotenusa(numero, numero1, resultado);             
+             imprimirresultado(resultado, historico);
+             break;
+                                  
+         case 7:
 
-         default:
-             cout << "opcao invalida!" << endl;
+             limpartela();
+             std::cout << "Historico \n\n";
+
+             for (int i = 0; i < historico.size(); i++) {
+
+             std::cout << historico[i] << std::endl;
+
+             }
+;
              break;
 
+         case 8:
+
+             return 0;
+             default:
+             std::cout << "opcao invalida!" << std::endl;
+             break;
+                                      
         }
           
        
-        cout << "\nPressione ENTER para continuar...";
-        cin.ignore(1000, '\n');
-        cin.get();
+        std::cout << "\nPressione ENTER para continuar...";
+        std::cin.ignore(1000, '\n');
+        std::cin.get();
         limpartela();
-   
+            
         }
         
-         
     return 0;
 }
+
