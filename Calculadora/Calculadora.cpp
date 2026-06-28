@@ -5,6 +5,16 @@
 
 //Dev. Marcelo.
 
+
+struct operacao {
+
+    double numero = 0;
+    double numero1 = 0;
+    double resultado = 0;
+    char operador;
+
+};
+
 void limpartela() // executa o comando  que ta dentro, para limpar as escritas da tela.
 {
     system("cls"); 
@@ -56,17 +66,18 @@ void menu() {
 
 }
 
-void salvarhistorico( double numero, double numero1, double resultado, char operador, std::vector<std::string>&historico) {
+void salvarhistorico (const operacao& op, std::vector<std::string>&historico) {
 
     std::string registro =
-        std::to_string(numero) + " " +
-        operador + " " +
-        std::to_string(numero1) + " = " +
-        std::to_string(resultado);
+        std::to_string(op.numero) + " " +
+        op.operador + " " +
+        std::to_string(op.numero1) + " = " +
+        std::to_string(op.resultado);
 
     historico.push_back(registro);
 
 }
+
 void salvarhipotenusa(double catetoA, double catetoB, double resultado, std::vector<std::string>& historico) {
 
     std::string registro = "Hipotenusa(" +
@@ -85,10 +96,8 @@ int main()
 
 {
     // variaveis:
-
-    double numero = 0;
-    double numero1 = 0;
-    double resultado = 0;
+    
+        
     int escolha = 0;
 
     std::vector<std::string> historico;    
@@ -118,30 +127,40 @@ int main()
             
         switch (escolha) {
 
-        case 1: 
+        case 1:
 
+        {
             limpartela();
-            digite(numero, numero1);
-            resultado = numero + numero1;
-            salvarhistorico(numero, numero1, resultado, '+', historico);            
-            imprimirresultado(resultado);     
+            operacao op_soma;
+            digite(op_soma.numero, op_soma.numero1);
+            op_soma.operador = '+';
+            op_soma.resultado = op_soma.numero + op_soma.numero1;
+            salvarhistorico(op_soma, historico);
+            imprimirresultado(op_soma.resultado);
             break;
+        }        
 
         case 2:
 
+        {
             limpartela();
-            digite(numero, numero1);
-            resultado = numero - numero1;    
-            salvarhistorico(numero, numero1, resultado, '-', historico);
-            imprimirresultado(resultado);
+            operacao op_sub;
+            digite(op_sub.numero, op_sub.numero1);
+            op_sub.operador = '-';
+            op_sub.resultado = op_sub.numero - op_sub.numero1;
+            salvarhistorico(op_sub, historico);
+            imprimirresultado(op_sub.resultado);
             break;
+        }
 
         case 3:
 
+        {
             limpartela();
-            digite(numero, numero1);
+            operacao op_div;
+            digite(op_div.numero, op_div.numero1);
 
-            if (numero1 == 0) {
+            if (op_div.numero1 == 0) {
 
                 std::cout << "impossivel dividir por 0!" << std::endl;
 
@@ -149,57 +168,77 @@ int main()
 
             else {
 
-                resultado = numero / numero1; 
-                salvarhistorico(numero, numero1, resultado, '/', historico);
-                imprimirresultado(resultado);
-               
+                op_div.operador = '/';
+                op_div.resultado = op_div.numero / op_div.numero1;
+                salvarhistorico(op_div, historico);
+                imprimirresultado(op_div.resultado);
+
             }
             break;
+        }
 
-         case 4:
-             limpartela();
-            digite(numero, numero1);
-            resultado = numero * numero1;    
-            salvarhistorico(numero, numero1, resultado, '*', historico);
-            imprimirresultado(resultado);
+        case 4:
+
+        {
+            limpartela();
+            operacao op_mult;
+            digite(op_mult.numero, op_mult.numero1);
+            op_mult.operador = '*';
+            op_mult.resultado =  op_mult.numero* op_mult.numero1;
+            salvarhistorico(op_mult, historico);
+            imprimirresultado(op_mult.resultado);
+            break;
+        }
+
+        case 5:
+
+        {
+            limpartela();
+            operacao pow_op;
+            digite(pow_op.numero, pow_op.numero1);
+            pow_op.operador = '^';
+            pow_op.resultado =  pow(pow_op.numero, pow_op.numero1);
+            salvarhistorico(pow_op, historico);
+            imprimirresultado(pow_op.resultado);
+            break;
+        }
+
+        case 6:
+
+        {
+            limpartela();
+            operacao hipo_op;
+            calcularhipotenusa(hipo_op.numero, hipo_op.numero1, hipo_op.resultado);
+            salvarhipotenusa(hipo_op.numero, hipo_op.numero1, hipo_op.resultado, historico);
+            break;
+        }
+                                  
+        case 7:
+
+        {
+            limpartela();
+            std::cout << "Historico \n\n";
+
+            for (const std::string& item : historico) {
+
+                std::cout << item << std::endl;
+
+            }
+            ;
+            break;
+        }
+
+        case 8:
+
+        {
+            return 0;
+        default:
+            std::cout << "opcao invalida!" << std::endl;
             break;
 
-         case 5:
-             limpartela();
-             digite(numero, numero1);
-             resultado = pow(numero, numero1);
-             salvarhistorico(numero, numero1, resultado, '^', historico);
-             imprimirresultado(resultado);             
-             break;
-
-         case 6: 
-
-             limpartela();             
-             calcularhipotenusa(numero, numero1, resultado);
-             salvarhipotenusa(numero, numero1, resultado, historico);
-             break;
-                                  
-         case 7:
-
-             limpartela();
-             std::cout << "Historico \n\n";
-
-             for (const std::string& item : historico) {
-
-             std::cout << item << std::endl;
-
-             }
-;
-             break;
-
-         case 8:
-
-             return 0;
-             default:
-             std::cout << "opcao invalida!" << std::endl;
-             break;
-                                      
         }
+
+            }
           
        
         std::cout << "\nPressione ENTER para continuar...";
